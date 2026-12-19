@@ -1,0 +1,40 @@
+name: Publish player
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'out/North Star V2.mp4'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble the three public files
+        run: |
+          mkdir _site
+          cp site/index.html site/poster.jpg _site/
+          cp 'out/North Star V2.mp4' _site/North-Star-V2.mp4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
