@@ -24,7 +24,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Assemble the three public files
@@ -32,9 +32,9 @@ jobs:
           mkdir _site
           cp site/index.html site/poster.jpg _site/
           cp 'out/North Star V2.mp4' _site/North-Star-V2.mp4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
       - name: Deploy
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
